@@ -1,0 +1,30 @@
+#ifndef LIST_H
+#define LIST_H
+
+
+#include "book.h"
+#include "node.h"
+
+// defines the struct
+typedef struct List{
+	Node* first;
+	Node* last;
+} List;
+
+
+// creates a new node
+Node* newNode(Book b);
+
+
+// initiates a new list with both first and last pointing to NULL
+void initList(List* list);
+
+// inserts a new node on the end of the list
+void insertLast(List* list, Book b);
+
+
+// shows every book stored on the list
+void showList(List* list);
+
+
+#endif
