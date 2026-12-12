@@ -51,4 +51,8 @@ Node* findByName(List* list, char* name);
 // deletes a book from the list (indexed by id)
 bool removeById(List* list, int id);
 
+
+// edit a book and uptade the respective node with the new info
+bool editBook(List*, int, Book);
+
 #endif

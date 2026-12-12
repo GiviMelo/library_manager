@@ -9,6 +9,11 @@
 
 
 
+// ======================================================================================================
+// ======================================================================================================
+// BASIC LIST FUNCTIONS
+
+
 // creates a new node
 Node* newNode(Book b){
 	Node* new = (Node*) malloc(sizeof(Node));
@@ -67,6 +72,11 @@ void freeList(List* list){
 }
 
 
+// ======================================================================================================
+// ======================================================================================================
+// FUNCTIONS THAT MODIFIES THE LIST
+
+
 // searches a book by its name
 //bool searchListByName(List* list, char* name){
 //	Node* tmp;
@@ -121,3 +131,31 @@ bool removeById(List* list, int id){
 
 	return false;
 }
+
+
+// edit a book (indexed by id)
+bool editBook(List* list, int id, Book updated){
+	if(list != NULL){
+		Node* tmp = findById(list, id);
+		
+		if(tmp == NULL) return false;
+
+		tmp->book = updated;
+		tmp->book.id = id;
+
+		return true;
+	}
+
+	return false;
+}
+
+
+
+
+
+
+
+
+
+
+
