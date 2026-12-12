@@ -48,5 +48,7 @@ Node* findById(List* list, int id);
 Node* findByName(List* list, char* name);
 
 
+// deletes a book from the list (indexed by id)
+bool removeById(List* list, int id);
 
 #endif

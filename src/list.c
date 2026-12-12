@@ -97,3 +97,27 @@ Node* findByName(List* list, char* name){
 	for(tmp = list->first->next; tmp != NULL && (strcmp(name, tmp->book.name) != 0); tmp = tmp->next);
 	return tmp;
 }
+
+
+// deletes a book from the list (by id)
+bool removeById(List* list, int id){
+	if(list != NULL){
+		Node* prev = list->first;
+		Node* curr = prev->next;
+
+		while(curr != NULL && curr->book.id != id){
+			prev = curr;
+			curr = curr->next;
+		}
+		
+		if(curr == NULL) return false;
+		
+		if(curr == list->last) list->last = prev;
+		prev->next = curr->next;
+		free(curr);
+
+		return true;
+	}
+
+	return false;
+}
