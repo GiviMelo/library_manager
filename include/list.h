@@ -5,6 +5,8 @@
 #include "book.h"
 #include "node.h"
 
+#include <stdbool.h>
+
 // defines the struct
 typedef struct List{
 	Node* first;
@@ -29,5 +31,22 @@ void showList(List* list);
 
 // frees the memory used by the list
 void freeList(List* list);
+
+
+// searches a book by its name
+// bool searchListByName(List* list, char* name);
+
+
+// searches a book by its id
+// bool searchListById(List* list, int id);
+
+
+// searches a book by its id AND returns the respective node (if found) or NULL
+Node* findById(List* list, int id);
+
+// searches a book by its name AND returns the respective node (if found) or NULL
+Node* findByName(List* list, char* name);
+
+
 
 #endif

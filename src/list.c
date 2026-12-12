@@ -4,6 +4,9 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <string.h>
+
 
 
 // creates a new node
@@ -61,4 +64,36 @@ void freeList(List* list){
 	}
 	
 	list->first = list->last = NULL;
+}
+
+
+// searches a book by its name
+//bool searchListByName(List* list, char* name){
+//	Node* tmp;
+//	for(tmp = list->first->next; tmp != NULL && (strcmp(tmp->book.name, name) != 0); tmp = tmp->next);
+//	return (tmp != NULL);
+//}
+
+
+// searches a book by its id
+//bool searchListById(List* list, int id){
+//	Node* tmp;
+//	for(tmp = list->first->next; tmp != NULL && id != tmp->book.id; tmp = tmp->next);
+//	return (tmp != NULL);
+//}
+
+
+// searches a book by its id AND returns the respective node (if found) or NULL
+Node* findById(List* list, int id){
+	Node* tmp;
+	for(tmp = list->first->next; tmp != NULL && id != tmp->book.id; tmp = tmp->next);
+	return tmp;
+}
+
+
+// searches a book by its name AND returns the respective node (if found) or NULL
+Node* findByName(List* list, char* name){
+	Node* tmp;
+	for(tmp = list->first->next; tmp != NULL && (strcmp(name, tmp->book.name) != 0); tmp = tmp->next);
+	return tmp;
 }
