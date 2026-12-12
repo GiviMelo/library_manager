@@ -54,8 +54,6 @@ void showList(List* list){
 
 		tmp = tmp->next;
 	}
-
-	free(tmp);
 }
 
 
@@ -77,24 +75,12 @@ void freeList(List* list){
 // FUNCTIONS THAT MODIFIES THE LIST
 
 
-// searches a book by its name
-//bool searchListByName(List* list, char* name){
-//	Node* tmp;
-//	for(tmp = list->first->next; tmp != NULL && (strcmp(tmp->book.name, name) != 0); tmp = tmp->next);
-//	return (tmp != NULL);
-//}
-
-
-// searches a book by its id
-//bool searchListById(List* list, int id){
-//	Node* tmp;
-//	for(tmp = list->first->next; tmp != NULL && id != tmp->book.id; tmp = tmp->next);
-//	return (tmp != NULL);
-//}
 
 
 // searches a book by its id AND returns the respective node (if found) or NULL
 Node* findById(List* list, int id){
+	if(list->first == NULL) return NULL;
+
 	Node* tmp;
 	for(tmp = list->first->next; tmp != NULL && id != tmp->book.id; tmp = tmp->next);
 	return tmp;
@@ -103,6 +89,8 @@ Node* findById(List* list, int id){
 
 // searches a book by its name AND returns the respective node (if found) or NULL
 Node* findByName(List* list, char* name){
+	if(list->first == NULL) return NULL;
+
 	Node* tmp;
 	for(tmp = list->first->next; tmp != NULL && (strcmp(name, tmp->book.name) != 0); tmp = tmp->next);
 	return tmp;
@@ -112,6 +100,8 @@ Node* findByName(List* list, char* name){
 // deletes a book from the list (by id)
 bool removeById(List* list, int id){
 	if(list != NULL){
+		if(list->first == NULL) return false;
+
 		Node* prev = list->first;
 		Node* curr = prev->next;
 
@@ -136,6 +126,8 @@ bool removeById(List* list, int id){
 // edit a book (indexed by id)
 bool editBook(List* list, int id, Book updated){
 	if(list != NULL){
+		if(list->first == NULL) return false;
+
 		Node* tmp = findById(list, id);
 		
 		if(tmp == NULL) return false;

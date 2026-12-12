@@ -18,7 +18,7 @@ typedef struct List{
 Node* newNode(Book b);
 
 
-// initiates a new list with both first and last pointing to NULL
+// initiates a new list with both first and last pointing to the head node 
 void initList(List* list);
 
 // inserts a new node on the end of the list
