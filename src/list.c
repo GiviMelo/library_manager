@@ -33,6 +33,7 @@ void insertLast(List* list, Book b){
 }
 
 
+// shows all the content on the list
 void showList(List* list){
 	if(list->first == NULL) return;
 
@@ -47,4 +48,17 @@ void showList(List* list){
 	}
 
 	free(tmp);
+}
+
+
+// frees all the memory allocated by the list
+void freeList(List* list){
+	Node* current = list->first;
+	while(current != NULL){
+		Node* next = current->next;
+		free(current);
+		current = next;
+	}
+	
+	list->first = list->last = NULL;
 }

@@ -20,5 +20,7 @@ int main(){
 
 	showList(&list);
 
+	freeList(&list);
+
 	return 0;
 }

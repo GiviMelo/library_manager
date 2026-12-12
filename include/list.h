@@ -27,4 +27,7 @@ void insertLast(List* list, Book b);
 void showList(List* list);
 
 
+// frees the memory used by the list
+void freeList(List* list);
+
 #endif
