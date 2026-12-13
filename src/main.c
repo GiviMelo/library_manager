@@ -1,4 +1,6 @@
 #include "list.h"
+#include "storage.h"
+
 
 #include <stdio.h>
 
@@ -64,6 +66,8 @@ int main(){
 
 	printf("\n=== All books after the changes ===\n");
 	showList(&library);
+
+	if(!saveBooks(&library)) printf("Couldnt save the books into disk\n");
 
 	freeList(&library);
 
