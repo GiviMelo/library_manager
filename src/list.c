@@ -50,6 +50,7 @@ void showList(List* list){
 	while(tmp != NULL){
 
 		printf("Name of the book: %s\n", tmp->book.name);
+		printf("Author: %s\n", tmp->book.author);
 		printf("Year of release: %d\n", tmp->book.year);
 
 		tmp = tmp->next;
