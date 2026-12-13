@@ -6,6 +6,7 @@ typedef struct Book{
 	char name[50];
 	int id;
 	int year;
+	char author[50];
 } Book;
 
 

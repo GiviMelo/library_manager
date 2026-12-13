@@ -88,13 +88,47 @@ Node* findById(List* list, int id){
 
 
 // searches a book by its name AND returns the respective node (if found) or NULL
-Node* findByName(List* list, char* name){
-	if(list->first == NULL) return NULL;
+List findByName(List* list, char* name){
+	List res;
+	initList(&res);
 
-	Node* tmp;
-	for(tmp = list->first->next; tmp != NULL && (strcmp(name, tmp->book.name) != 0); tmp = tmp->next);
-	return tmp;
+	if(list == NULL || list->first == NULL) return res; // empty list
+
+	Node* tmp = list->first->next;
+	while(tmp != NULL){
+
+		if(strcmp(name, tmp->book.name) == 0){
+			insertLast(&res, tmp->book);
+		}
+
+		tmp = tmp->next;
+	}
+
+	return res;
 }
+
+
+
+List findByAuthor(List* list, char* author){
+	List res;
+	initList(&res);
+
+	if(list == NULL || list->first == NULL) return res; // empty list
+
+	Node* tmp = list->first->next;
+	while(tmp != NULL){
+		
+		if(strcmp(tmp->book.author, author) == 0){
+			insertLast(&res, tmp->book);
+		}
+
+		tmp = tmp->next;
+	}
+	
+	return res;
+}
+
+
 
 
 // deletes a book from the list (by id)

@@ -44,8 +44,13 @@ void freeList(List* list);
 // searches a book by its id AND returns the respective node (if found) or NULL
 Node* findById(List* list, int id);
 
-// searches a book by its name AND returns the respective node (if found) or NULL
-Node* findByName(List* list, char* name);
+
+// searches a book by its name AND returns a new list containing every matching result (if found) or an empty list
+List findByName(List* list, char* name);
+
+
+// searches a book by its author AND returns a new list containing every matching result (if found) or and empty list
+List findByAuthor(List* list, char* author);
 
 
 // deletes a book from the list (indexed by id)

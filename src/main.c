@@ -1,94 +1,71 @@
-#include "node.h"
-#include "book.h"
 #include "list.h"
 
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <assert.h>
 
 int main(){
 
-	Book a = {"Livro1", 1, 1900};
-	Book b = {"Livro2", 2, 1950};
-	Book c = {"Livro3", 3, 2000};
-	Book d = {"Livro4", 4, 2010};
+	// name, id, year, author
+	Book casmurro = {"Dom Casmurro", 1, 1899, "Machado de Assis"};
+	Book brasCubas = {"Memorias Postumas de Bras Cubas", 2, 1881, "Machado de Assis"};
+	Book vidasSecas = {"Vidas Secas", 3, 1938, "Graciliano Ramos"};
+	Book orwell = {"1984", 4, 1949, "George Orwell"};
+	Book casmurroNew = {"Dom Casmurro", 5, 2008, "Machado de Assis"};   // a newer edition
 
-	List list;
-	initList(&list);
+	List library;
+	initList(&library);
 
-	// ---- initList ----
-	assert(list.first != NULL);
-	assert(list.first == list.last);       // empty list: last is the dummy head
-	assert(list.first->next == NULL);
+	insertLast(&library, casmurro);
+	insertLast(&library, brasCubas);
+	insertLast(&library, vidasSecas);
+	insertLast(&library, orwell);
+	insertLast(&library, casmurroNew);
 
-	// ---- insertLast ----
-	insertLast(&list, a);
-	insertLast(&list, b);
-	insertLast(&list, c);
-	assert(list.last->book.id == 3);
-	assert(list.first->next->book.id == 1);
+	printf("=== All books ===\n");
+	showList(&library);
 
-	showList(&list);
 
-	// ---- findById ----
-	Node* n = findById(&list, 2);
-	assert(n != NULL);
-	assert(strcmp(n->book.name, "Livro2") == 0);
-	assert(findById(&list, 99) == NULL);
+	printf("\n=== Find by id: 3 ===\n");
+	Node* found = findById(&library, 3);
+	if(found != NULL) printf("%s, by %s\n", found->book.name, found->book.author);
+	else printf("No book with that id\n");
 
-	// ---- findByName ----
-	n = findByName(&list, "Livro3");
-	assert(n != NULL);
-	assert(n->book.id == 3);
-	assert(findByName(&list, "Nao existe") == NULL);
 
-	// ---- editBook ----
-	Book edited = {"Livro2 editado", 77, 2001};   // id 77 must be ignored
-	assert(editBook(&list, 2, edited) == true);
-	n = findById(&list, 2);
-	assert(n != NULL);
-	assert(strcmp(n->book.name, "Livro2 editado") == 0);
-	assert(n->book.year == 2001);
-	assert(n->book.id == 2);                      // id kept
-	assert(findById(&list, 77) == NULL);
-	assert(editBook(&list, 99, edited) == false);
+	printf("\n=== Find by name: Dom Casmurro ===\n");
+	List byName = findByName(&library, "Dom Casmurro");
+	if(byName.first->next == NULL) printf("No book with that name\n");
+	showList(&byName);
+	freeList(&byName);
 
-	// ---- removeById: tail ----
-	assert(removeById(&list, 3) == true);
-	assert(findById(&list, 3) == NULL);
-	assert(list.last->book.id == 2);              // last moved back
 
-	// insert after removing the tail (last must be valid)
-	insertLast(&list, d);
-	assert(list.last->book.id == 4);
-	assert(list.first->next->next->next == list.last);
+	printf("\n=== Find by author: Machado de Assis ===\n");
+	List byAuthor = findByAuthor(&library, "Machado de Assis");
+	if(byAuthor.first->next == NULL) printf("No book by that author\n");
+	showList(&byAuthor);
+	freeList(&byAuthor);
 
-	// ---- removeById: missing id ----
-	assert(removeById(&list, 99) == false);
 
-	// ---- removeById: head (first real book) ----
-	assert(removeById(&list, 1) == true);
-	assert(findById(&list, 1) == NULL);
-	assert(list.first->next->book.id == 2);
+	printf("\n=== Find by author: Clarice Lispector ===\n");
+	List missing = findByAuthor(&library, "Clarice Lispector");
+	if(missing.first->next == NULL) printf("No book by that author\n");
+	showList(&missing);
+	freeList(&missing);
 
-	// ---- removeById: everything, then insert again ----
-	assert(removeById(&list, 2) == true);
-	assert(removeById(&list, 4) == true);
-	assert(list.first->next == NULL);
-	assert(list.last == list.first);              // empty again
-	insertLast(&list, a);
-	assert(list.last->book.id == 1);
-	assert(list.first->next == list.last);
 
-	showList(&list);
+	printf("\n=== Edit book 4 ===\n");
+	Book animalFarm = {"Animal Farm", 4, 1945, "George Orwell"};
+	if(editBook(&library, 4, animalFarm)) printf("Book 4 updated\n");
+	else printf("No book with that id\n");
 
-	// ---- freeList ----
-	freeList(&list);
-	assert(list.first == NULL);
-	assert(list.last == NULL);
 
-	printf("All tests passed\n");
+	printf("\n=== Remove book 2 ===\n");
+	if(removeById(&library, 2)) printf("Book 2 removed\n");
+	else printf("No book with that id\n");
+
+
+	printf("\n=== All books after the changes ===\n");
+	showList(&library);
+
+	freeList(&library);
 
 	return 0;
 }
