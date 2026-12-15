@@ -37,3 +37,36 @@ bool saveBooks(List* list){
 
 	return true;
 }
+
+
+bool loadBooks(List* list){
+	if(list == NULL || list->first == NULL) {
+		printf("Invalid list\n");
+		return false;
+	}
+
+	FILE* file;
+	file = fopen(path, "r");
+
+	if(file == NULL){
+		printf("Error managing the file\n");
+		return false;
+	}
+
+	
+
+	char buffer[200];
+
+	while(fgets(buffer, sizeof(buffer), file) != NULL){
+		
+		Book newBook;
+
+		if(sscanf(buffer, "%d;%49[^;];%49[^;];%d", &newBook.id, newBook.name, newBook.author, &newBook.year) == 4){
+			insertLast(list, newBook);
+			printf("Livro lido com sucesso\n");
+		}
+	}
+
+
+	return true;
+}

@@ -12,7 +12,7 @@
 
 bool saveBooks(List*);
 
-
+bool loadBooks(List*);
 
 
 #endif
