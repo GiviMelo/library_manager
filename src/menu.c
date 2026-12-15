@@ -83,8 +83,12 @@ void printBooksHeader(void){
 }
 
 
+void printBookRow(Book b){
+	printf("| %-4d | %-31.31s | %-20.20s |\n", b.year, b.name, b.author);
+}
+
 void showBooks(List* list){
-	if(list->first == NULL){
+	if(list->first == NULL || list->first->book == NULL){
 		printf("Empty list\n");
 		return;
 	}
