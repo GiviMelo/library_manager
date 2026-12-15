@@ -26,7 +26,7 @@ void insertLast(List* list, Book b);
 
 
 // shows every book stored on the list
-void showList(List* list);
+void showBooks(List* list);
 
 
 // frees the memory used by the list

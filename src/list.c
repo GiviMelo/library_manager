@@ -42,7 +42,7 @@ void insertLast(List* list, Book b){
 
 
 // shows all the content on the list
-void showList(List* list){
+void showBooks(List* list){
 	if(list->first == NULL) return;
 
 	Node* tmp = list->first->next;
