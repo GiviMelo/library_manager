@@ -68,5 +68,7 @@ bool loadBooks(List* list){
 	}
 
 
+	fclose(file);
+
 	return true;
 }
