@@ -3,11 +3,6 @@
 
 #include "list.h"
 
-void showCopyright(void);
-
-void showCredits(void);
-
-void showMenu(void);
 
 void startMenu(List* list);
 

@@ -25,10 +25,6 @@ void initList(List* list);
 void insertLast(List* list, Book b);
 
 
-// shows every book stored on the list
-void showBooks(List* list);
-
-
 // frees the memory used by the list
 void freeList(List* list);
 

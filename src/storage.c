@@ -10,7 +10,7 @@ static const char path[] = "data/books.txt";
 
 bool saveBooks(List* list){
 	if(list == NULL || list->first == NULL){
-		printf("Empty list");
+		printf("Empty list\n");
 		return false;
 	}
 
@@ -18,7 +18,7 @@ bool saveBooks(List* list){
 	file = fopen(path, "w");
 
 	if(file == NULL){
-		printf("Error managing the file");
+		printf("Error managing the file\n");
 		return false;
 	}
 
@@ -63,7 +63,6 @@ bool loadBooks(List* list){
 
 		if(sscanf(buffer, "%d;%49[^;];%49[^;];%d", &newBook.id, newBook.name, newBook.author, &newBook.year) == 4){
 			insertLast(list, newBook);
-			printf("Livro lido com sucesso\n");
 		}
 	}
 

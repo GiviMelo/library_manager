@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 
-void showCredits(void){
+static void showCredits(void){
 	printf("+-----------------------------------------------------------------------------------+\n");
 	printf("| Project by Lucas Rodrigues Givisiez Melo, a Computer Science student at PUC Minas |\n");
 	printf("+-----------------------------------------------------------------------------------+\n");
@@ -14,19 +14,54 @@ void showCredits(void){
 }
 
 
-void showCopyright(void){
+static void showCopyright(void){
 	printf("%s\n", "©2026 Lucas Givisiez. All rights reserved.");
 }
 
 
-void showMenu(void){
+static void showMenu(void){
 	printf("\nOPTIONS MENU\n\n");
 	printf("1 - Show the library\n");
 	printf("2 - Add a book\n");
 	printf("3 - Delete a book\n");
 	printf("4 - Edit a book\n");
 	printf("\n0 - Exit\n");
-	printf("\nChoose an option: \n");
+	printf("\nChoose an option: ");
+}
+
+
+static void printBorder(void){
+	printf("+------+---------------------------------+----------------------+\n");	
+}
+
+
+static void printBooksHeader(void){
+	printf("| %-4s | %-31s | %-20s |\n", "YEAR", "NAME", "AUTHOR");
+}
+
+
+static void printBookRow(Book b){
+	printf("| %-4d | %-31.31s | %-20.20s |\n", b.year, b.name, b.author);
+}
+
+
+static void showBooks(List* list){
+	if(list->first == NULL || list->first->next == NULL){
+		printf("Empty list\n");
+		return;
+	}
+
+	printBorder();
+	printBooksHeader();
+	printBorder();
+
+	Node* tmp = list->first->next;
+	while(tmp != NULL){
+		printBookRow(tmp->book);
+		tmp = tmp->next;
+	}
+
+	printBorder();
 }
 
 void startMenu(List* list){
@@ -73,34 +108,3 @@ void startMenu(List* list){
 }
 
 
-void printBorder(void){
-	printf("+------+---------------------------------+----------------------+\n");	
-}
-
-void printBooksHeader(void){
-	printf("| %-4s | %-31s | %-20s |\n", "YEAR", "NAME", "AUTHOR");
-}
-
-
-void printBookRow(Book b){
-	printf("| %-4d | %-31.31s | %-20.20s |\n", b.year, b.name, b.author);
-}
-
-void showBooks(List* list){
-	if(list->first == NULL || list->first->next == NULL){
-		printf("Empty list\n");
-		return;
-	}
-
-	printBorder();
-	printBooksHeader();
-	printBorder();
-
-	Node* tmp = list->first->next;
-	while(tmp != NULL){
-		printBookRow(tmp->book);
-		tmp = tmp->next;
-	}
-
-	printBorder();
-}
