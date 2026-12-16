@@ -20,7 +20,7 @@ void showCopyright(void){
 
 
 void showMenu(void){
-	printf("OPTIONS MENU\n\n");
+	printf("\nOPTIONS MENU\n\n");
 	printf("1 - Show the library\n");
 	printf("2 - Add a book\n");
 	printf("3 - Delete a book\n");
@@ -74,8 +74,7 @@ void startMenu(List* list){
 
 
 void printBorder(void){
-	printf("+------+---------------------------------+----------------------+\n");
-			| 1950 | Memorias Postumas de Bras Cubas | Machado de Assis |
+	printf("+------+---------------------------------+----------------------+\n");	
 }
 
 void printBooksHeader(void){
@@ -88,10 +87,20 @@ void printBookRow(Book b){
 }
 
 void showBooks(List* list){
-	if(list->first == NULL || list->first->book == NULL){
+	if(list->first == NULL || list->first->next == NULL){
 		printf("Empty list\n");
 		return;
 	}
 
+	printBorder();
+	printBooksHeader();
+	printBorder();
 
+	Node* tmp = list->first->next;
+	while(tmp != NULL){
+		printBookRow(tmp->book);
+		tmp = tmp->next;
+	}
+
+	printBorder();
 }

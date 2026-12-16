@@ -41,22 +41,6 @@ void insertLast(List* list, Book b){
 }
 
 
-// shows all the content on the list
-void showBooks(List* list){
-	if(list->first == NULL) return;
-
-	Node* tmp = list->first->next;
-
-	while(tmp != NULL){
-
-		printf("Name of the book: %s\n", tmp->book.name);
-		printf("Author: %s\n", tmp->book.author);
-		printf("Year of release: %d\n", tmp->book.year);
-
-		tmp = tmp->next;
-	}
-}
-
 
 // frees all the memory allocated by the list
 void freeList(List* list){
