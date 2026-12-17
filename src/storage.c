@@ -7,7 +7,7 @@
 
 
 static const char booksPath[] = "data/books/books.txt";
-static const char idPath[] = "data/ids/lastBookId.txt";
+static const char lastIdPath[] = "data/ids/lastBookId.txt";
 
 
 bool saveBooks(List* list){
@@ -75,21 +75,6 @@ bool loadBooks(List* list){
 }
 
 
-int getNewId(){
-	int oldId = readLastId();
-	if(oldId < 0){
-		printf("Error reading the id\n");
-		return -1;
-	}
-
-	newId = oldId + 1;
-
-	saveLastId(newId);
-
-	return newId;
-}
-
-
 static bool saveLastId(int newId){
 	FILE* file;
 	file = fopen(lastIdPath, "w");
@@ -120,3 +105,19 @@ static int readLastId(){
 
 	return lastId;
 }
+
+
+int getNewId(){
+	int oldId = readLastId();
+	if(oldId < 0){
+		printf("Error reading the id\n");
+		return -1;
+	}
+
+	int newId = oldId + 1;
+
+	saveLastId(newId);
+
+	return newId;
+}
+
