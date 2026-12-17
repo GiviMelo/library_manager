@@ -20,6 +20,8 @@ int main(){
 
 	if(!saveBooks(&library)) printf("Couldnt save the books into disk\n");
 
+	printf("Next id: %d", getNewId());
+
 	freeList(&library);
 
 	return 0;

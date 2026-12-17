@@ -78,6 +78,9 @@ bool loadBooks(List* list){
 static bool saveLastId(int newId){
 	FILE* file;
 	file = fopen(lastIdPath, "w");
+	if(file == NULL){
+		return false;
+	}
 
 	fprintf(file, "%d", newId);
 
@@ -97,7 +100,7 @@ static int readLastId(){
 
 	
 	int lastId = -1;
-	char buffer[5];
+	char buffer[16];
 	fgets(buffer, sizeof(buffer), file);
 	sscanf(buffer, "%d", &lastId);
 
@@ -107,7 +110,7 @@ static int readLastId(){
 }
 
 
-int getNewId(){
+int getNewId(void){
 	int oldId = readLastId();
 	if(oldId < 0){
 		printf("Error reading the id\n");
@@ -116,7 +119,10 @@ int getNewId(){
 
 	int newId = oldId + 1;
 
-	saveLastId(newId);
+	if(saveLastId(newId) == false){
+		printf("Error saving the new id\n");
+		return -1;
+	}
 
 	return newId;
 }

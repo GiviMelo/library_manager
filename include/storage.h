@@ -14,6 +14,6 @@ bool saveBooks(List*);
 bool loadBooks(List*);
 
 
-int getNewId();
+int getNewId(void);
 
 #endif
