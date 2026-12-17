@@ -6,7 +6,9 @@
 #include <stdbool.h>
 
 
-static const char path[] = "data/books.txt";
+static const char booksPath[] = "data/books/books.txt";
+static const char idPath[] = "data/ids/lastBookId.txt";
+
 
 bool saveBooks(List* list){
 	if(list == NULL || list->first == NULL){
@@ -15,7 +17,7 @@ bool saveBooks(List* list){
 	}
 
 	FILE* file;
-	file = fopen(path, "w");
+	file = fopen(booksPath, "w");
 
 	if(file == NULL){
 		printf("Error managing the file\n");
@@ -46,7 +48,7 @@ bool loadBooks(List* list){
 	}
 
 	FILE* file;
-	file = fopen(path, "r");
+	file = fopen(booksPath, "r");
 
 	if(file == NULL){
 		printf("Error managing the file\n");
@@ -70,4 +72,51 @@ bool loadBooks(List* list){
 	fclose(file);
 
 	return true;
+}
+
+
+int getNewId(){
+	int oldId = readLastId();
+	if(oldId < 0){
+		printf("Error reading the id\n");
+		return -1;
+	}
+
+	newId = oldId + 1;
+
+	saveLastId(newId);
+
+	return newId;
+}
+
+
+static bool saveLastId(int newId){
+	FILE* file;
+	file = fopen(lastIdPath, "w");
+
+	fprintf(file, "%d", newId);
+
+	fclose(file);
+
+	return true;
+}
+
+
+static int readLastId(){
+	FILE* file;
+	file = fopen(lastIdPath, "r");
+	if(file == NULL){
+		printf("Error opening the file\n");
+		return -1;
+	}
+
+	
+	int lastId = -1;
+	char buffer[5];
+	fgets(buffer, sizeof(buffer), file);
+	sscanf(buffer, "%d", &lastId);
+
+	fclose(file);
+
+	return lastId;
 }
