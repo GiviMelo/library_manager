@@ -25,7 +25,7 @@ All data lives in linked lists built by hand, instead of fixed-size arrays.
 
 **Done (Phase 1: core list operations)**
 - `Book`, `Node` and `List` structs in headers
-- `newNode`, `initList`, `insertLast`, `showList`
+- `newNode`, `initList`, `insertLast`
 - `findById` returns the matching node (or `NULL`)
 - `findByName` and `findByAuthor` return a new `List` with every match (empty if none), which the caller frees with `freeList`
 - `editBook`: replaces a book's data by id (the id itself never changes)
@@ -35,12 +35,19 @@ All data lives in linked lists built by hand, instead of fixed-size arrays.
 - Checked for leaks with macOS `leaks`
 
 **Done (Phase 2: saving to disk)**
-- `saveBooks`: writes every book to `data/books.txt`, one per line (`id;name;author;year`)
+- `saveBooks`: writes every book to `data/books/books.txt`, one per line (`id;name;author;year`)
 - `loadBooks`: reads that file back into the list and skips lines that aren't valid books
+- `getNewId`: returns the next book id, keeping the last one used in `data/ids/lastBookId.txt`
+
+**In progress: interactive menu (`menu.c`)**
+- Menu loop that shows the library as a table, and exits with `0`
+- The books are loaded when the program starts and saved when you leave the menu
 
 **TODO**
+- Menu options to add, delete and edit a book (listed in the menu, not implemented yet)
+- Menu options to search by id, name and author
+- Better input handling: typing something that isn't a number currently closes the menu
 - Known gap: `insertLast` and `initList` don't check whether `malloc` failed
-- Interactive menu (`menu.c`)
 - Phase 3: members as a second list, loans (borrow/return), sorting
 
 ## Project structure
@@ -51,15 +58,20 @@ library_manager/
 │   ├── book.h    # Book struct
 │   ├── node.h    # Node struct
 │   ├── list.h    # List struct and list function declarations
-│   └── storage.h # saveBooks / loadBooks declarations
+│   ├── storage.h # saveBooks / loadBooks / getNewId declarations
+│   └── menu.h    # startMenu declaration
 ├── src/
 │   ├── book.c
 │   ├── node.c
-│   ├── list.c    # list operations: insert, show, find, edit, remove, free
-│   ├── storage.c # saving the list to disk and loading it back
-│   └── main.c    # loads the saved books, runs the list functions and saves again
+│   ├── list.c    # list operations: insert, find, edit, remove, free
+│   ├── storage.c # saving and loading the books, and book ids
+│   ├── menu.c    # menu loop and everything shown to the user
+│   └── main.c    # loads the books, starts the menu, saves on exit
 ├── data/
-│   └── books.txt # saved books (created by saveBooks)
+│   ├── books/
+│   │   └── books.txt      # saved books
+│   └── ids/
+│       └── lastBookId.txt # last id used
 └── Makefile
 ```
 
@@ -70,7 +82,7 @@ make
 ./library
 ```
 
-Run it from the project root, because the save file path (`data/books.txt`) is relative and the `data` folder must exist. To check for memory leaks on macOS:
+Run it from the project root, because the data file paths are relative and the `data/books` and `data/ids` folders must exist. To check for memory leaks on macOS:
 
 ```bash
 leaks --atExit -- ./library
