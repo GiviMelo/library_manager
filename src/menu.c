@@ -177,7 +177,7 @@ static void addBook(List* list){
 
 
 
-static bool deleteBook(List* list){
+static void deleteBook(List* list){
 	showBooksWithId(list);
 
 	
@@ -185,7 +185,11 @@ static bool deleteBook(List* list){
 	printf("Type the id of the book to delete: \n");
 	scanf(" %d", &id);
 
-	return removeById(list, id);
+	if(removeById(list, id) == true){
+		printf("Book removed with success\n");
+	} else {
+		printf("No book with that id\n");
+	}
 }
 
 
