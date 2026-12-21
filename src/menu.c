@@ -1,9 +1,11 @@
 #include "menu.h"
 #include "list.h"
 #include "book.h"
+#include "storage.h"
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 
 static void showCredits(void){
@@ -64,6 +66,58 @@ static void showBooks(List* list){
 	printBorder();
 }
 
+static void addBook(List* list){
+	Book b = {0};
+
+	char buffer[50];
+
+
+	// gets the name of the book
+	printf("Name of the book: ");
+	scanf(" %49[^\n]", buffer);
+
+	for(int i=0; i < (int) strlen(buffer); i++){
+		if(buffer[i] == ';'){
+			printf("Error with the name. ';' is not supported.\n");
+			return;
+		}
+	}
+
+	strcpy(b.name, buffer);
+
+
+	// gets the author of the book
+	printf("Author of the book: ");
+	scanf(" %49[^\n]", buffer);
+
+	for(int i=0; i < (int) strlen(buffer); i++){
+		if(buffer[i] == ';'){
+			printf("Error with the author. ';' is not supported.\n");
+			return;
+		}
+	}
+
+	strcpy(b.author, buffer);
+
+
+	// gets the year of the book
+	printf("Year of the book: ");
+	scanf(" %d", &b.year);
+
+
+	// gets the id of the book
+	b.id = getNewId();
+
+
+	// inserts the new book into the list
+	if(b.id != -1) {
+		insertLast(list, b);
+		printf("Book added with success.\n");
+	} else {
+		printf("Error inserting the book.\n");
+	}
+}
+
 void startMenu(List* list){
 	showCredits();
 
@@ -85,7 +139,7 @@ void startMenu(List* list){
 					break;
 		
 				case 2:
-					
+					addBook(list);
 					break;
 		
 				case 3:
