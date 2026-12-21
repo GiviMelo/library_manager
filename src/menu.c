@@ -185,10 +185,22 @@ static void deleteBook(List* list){
 	printf("Type the id of the book to delete: \n");
 	scanf(" %d", &id);
 
-	if(removeById(list, id) == true){
-		printf("Book removed with success\n");
+	Node* tmp = findById(list, id);
+
+	char answer;
+	printf("Delete '%s', %s  (%d)? [y/n]: ", tmp->book.name, tmp->book.author, tmp->book.year);
+	scanf(" %c", &answer);
+
+	if(answer == 'y' || answer == 'Y'){
+		if(removeById(list, id) == true){
+			printf("Book removed with success\n");
+		} else {
+			printf("No book with that id\n");
+		}
+	} else if(answer == 'n' || answer == 'N'){
+		printf("Deleting canceled\n");
 	} else {
-		printf("No book with that id\n");
+		printf("Not a valid answer. Deleting canceled for safety.\n");
 	}
 }
 
