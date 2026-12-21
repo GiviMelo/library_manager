@@ -8,8 +8,16 @@
 #include <string.h>
 
 
+// pauses and wait for the user to press enter before continue
+static void pause(void){
+	printf("\nPress enter to continue...\n");
+	getchar(); getchar();
+}
+
+
 // shows the credit of the project
 static void showCredits(void){
+	system("clear");
 	printf("+-----------------------------------------------------------------------------------+\n");
 	printf("| Project by Lucas Rodrigues Givisiez Melo, a Computer Science student at PUC Minas |\n");
 	printf("+-----------------------------------------------------------------------------------+\n");
@@ -93,6 +101,8 @@ static void showBooksWithId(List* list){
 	}
 
 	printIdBorder();
+
+
 }
 
 
@@ -114,7 +124,76 @@ static void showBooks(List* list){
 	}
 
 	printBorder();
+
+
 }
+
+
+// ==================================================================================================================
+
+// aux functions
+
+static int askBookId(List* list){
+	int choosingOption;
+	printf("Select by\n 1 - Name\n 2 - Author\n Your answer: ");
+
+	int id = 0;
+
+	if(scanf(" %d", &choosingOption) == 1){
+		char buffer[50];
+
+		List res;
+
+		switch(choosingOption){
+			case 1:
+				printf("Inform the name of the book: ");
+				scanf(" %49[^\n]", buffer);
+
+				res = findByName(list, buffer);
+
+				showBooksWithId(&res);
+
+
+				printf("Inform the id of the book you want to select: ");
+				scanf(" %d", &id);
+
+				if(findById(&res, id) == NULL){
+					printf("Id not found\n");
+					id = 0;
+				}
+
+				break;
+
+			case 2:
+				printf("Inform the author of the book: ");
+				scanf(" %49[^\n]", buffer);
+
+				res = findByAuthor(list, buffer);
+
+				showBooksWithId(&res);
+
+				
+				printf("Inform the id of the book you want to select: ");
+				scanf(" %d", &id);
+
+				if(findById(&res, id) == NULL){
+					printf("Id not found\n");
+					id = 0;
+				}
+
+				break;
+
+			default:
+				printf("Invalid option\n");
+		}
+
+		freeList(&res);
+	}
+
+	return id;
+}
+
+
 
 
 // ==================================================================================================================
@@ -181,9 +260,8 @@ static void deleteBook(List* list){
 	showBooksWithId(list);
 
 	
-	int id = -1;
-	printf("Type the id of the book to delete: \n");
-	scanf(" %d", &id);
+	int id = askBookId(list);
+	if(id == 0) return;
 
 	Node* tmp = findById(list, id);
 
@@ -209,6 +287,8 @@ static void deleteBook(List* list){
 
 // starts the main menu
 void startMenu(List* list){
+	system("clear");
+
 	showCredits();
 
 	printf("\n");
@@ -225,15 +305,21 @@ void startMenu(List* list){
 					break;
 		
 				case 1:
+					system("clear");
 					showBooks(list);
+					pause();
 					break;
 		
 				case 2:
+					system("clear");
 					addBook(list);
+					pause();
 					break;
 		
 				case 3:
-					deleteBook(list);	
+					system("clear");
+					deleteBook(list);
+					pause();
 					break;
 		
 				case 4:
