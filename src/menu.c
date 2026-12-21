@@ -8,6 +8,7 @@
 #include <string.h>
 
 
+// shows the credit of the project
 static void showCredits(void){
 	printf("+-----------------------------------------------------------------------------------+\n");
 	printf("| Project by Lucas Rodrigues Givisiez Melo, a Computer Science student at PUC Minas |\n");
@@ -16,11 +17,12 @@ static void showCredits(void){
 }
 
 
+// shows the copyright of the project
 static void showCopyright(void){
 	printf("%s\n", "©2026 Lucas Givisiez. All rights reserved.");
 }
 
-
+// shows the main menu
 static void showMenu(void){
 	printf("\nOPTIONS MENU\n\n");
 	printf("1 - Show the library\n");
@@ -32,19 +34,67 @@ static void showMenu(void){
 }
 
 
+// ==================================================================================================================
+
+
+// prints the border of the display table (books)
 static void printBorder(void){
 	printf("+------+---------------------------------+----------------------+\n");	
 }
 
 
+// prints the header with the infos about each field of the books
 static void printBooksHeader(void){
 	printf("| %-4s | %-31s | %-20s |\n", "YEAR", "NAME", "AUTHOR");
 }
 
 
+// prints the info about each book
 static void printBookRow(Book b){
 	printf("| %-4d | %-31.31s | %-20.20s |\n", b.year, b.name, b.author);
 }
+
+
+// =================================================================
+
+
+static void printIdBorder(void){
+	printf("+----+------+---------------------------------+----------------------+\n");
+}
+
+static void printBooksIdHeader(void){
+	printf("| %-2s | %-4s | %-31s | %-20s |\n", "ID", "YEAR", "NAME", "AUTHOR");
+}
+
+static void printBookIdRow(Book b){
+	printf("| %-2d | %-4d | %-31.31s | %-20.20s |\n", b.id, b.year, b.name, b.author);
+}
+
+
+// ==================================================================================================================
+
+
+static void showBooksWithId(List* list){
+	if(list->first == NULL || list->first->next == NULL){
+		printf("Empty list\n");
+		return;
+	}
+
+	printIdBorder();
+	printBooksIdHeader();
+	printIdBorder();
+
+	Node* tmp = list->first->next;
+	while(tmp != NULL){
+		printBookIdRow(tmp->book);
+		tmp = tmp->next;
+	}
+
+	printIdBorder();
+}
+
+
+// ==========================================================
 
 
 static void showBooks(List* list){
@@ -66,6 +116,13 @@ static void showBooks(List* list){
 	printBorder();
 }
 
+
+// ==================================================================================================================
+
+// action functions
+
+
+// adds a book to the library
 static void addBook(List* list){
 	Book b = {0};
 
@@ -118,6 +175,10 @@ static void addBook(List* list){
 	}
 }
 
+
+// ==================================================================================================================
+
+// starts the main menu
 void startMenu(List* list){
 	showCredits();
 
@@ -143,7 +204,7 @@ void startMenu(List* list){
 					break;
 		
 				case 3:
-					
+					showBooksWithId(list);
 					break;
 		
 				case 4:
