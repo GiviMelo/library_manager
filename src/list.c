@@ -82,7 +82,7 @@ List findByName(List* list, char* name){
 	Node* tmp = list->first->next;
 	while(tmp != NULL){
 
-		if(strcmp(name, tmp->book.name) == 0){
+		if(strstr(tmp->book.name, name) != NULL){
 			insertLast(&res, tmp->book);
 		}
 
@@ -103,7 +103,7 @@ List findByAuthor(List* list, char* author){
 	Node* tmp = list->first->next;
 	while(tmp != NULL){
 		
-		if(strcmp(tmp->book.author, author) == 0){
+		if(strstr(tmp->book.author, author) != NULL){
 			insertLast(&res, tmp->book);
 		}
 
