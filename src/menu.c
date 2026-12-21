@@ -276,6 +276,68 @@ static void deleteBook(List* list){
 }
 
 
+static void editBookMenu(List* list){
+	int id = askBookId(list);
+
+	if(id == 0) return;
+
+
+	Book updated = findById(list, id)->book;
+
+	int opt = 0;
+	printf("What to change in the book?\n 1 - name\n 2 - author\n 3 - year\n Your answer: ");
+	if(scanf(" %d", &opt) != 1) {
+		printf("Error reading the answer\n");
+		return;
+	}
+
+	char buffer[50];
+
+	switch(opt){
+		case 1:
+			printf("Inform the new name: ");
+			scanf(" %49[^\n]", buffer);
+
+			strcpy(updated.name, buffer);
+
+			break;
+
+		case 2:
+			printf("Inform the new author: ");
+			scanf(" %49[^\n]", buffer);
+
+			strcpy(updated.author, buffer);
+
+			break;
+
+		case 3:
+			int year;
+			printf("Inform the new year: ");
+			scanf(" %d", &year);
+
+			updated.year = year;
+
+			break;
+
+		default:
+			printf("Invalid option\n");
+			return;
+	}
+
+	if(editBook(list, updated.id, updated) == false){
+		printf("Error editing the book\n");
+		return;
+	}
+
+	printf("Result:\n");
+
+	printBorder();
+	printBookRow(updated);
+	printBorder();
+
+}
+
+
 // ==================================================================================================================
 
 // starts the main menu
@@ -316,7 +378,9 @@ void startMenu(List* list){
 					break;
 		
 				case 4:
-					
+					system("clear");
+					editBookMenu(list);
+					pause();
 					break;
 	
 				default:
