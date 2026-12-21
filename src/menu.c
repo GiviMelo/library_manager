@@ -298,6 +298,11 @@ static void editBookMenu(List* list){
 			printf("Inform the new name: ");
 			scanf(" %49[^\n]", buffer);
 
+			if(strchr(buffer, ';') != NULL){
+				printf("';' is not supported\n");
+				return;
+			}
+
 			strcpy(updated.name, buffer);
 
 			break;
@@ -306,18 +311,27 @@ static void editBookMenu(List* list){
 			printf("Inform the new author: ");
 			scanf(" %49[^\n]", buffer);
 
+			if(strchr(buffer, ';') != NULL){
+				printf("';' is not supported\n");
+				return;
+			}
+
 			strcpy(updated.author, buffer);
 
 			break;
 
-		case 3:
+		case 3: {
 			int year;
 			printf("Inform the new year: ");
-			scanf(" %d", &year);
+			if(scanf(" %d", &year) != 1){
+				printf("Invalid year\n");
+				return;
+			}
 
 			updated.year = year;
 
 			break;
+		}
 
 		default:
 			printf("Invalid option\n");
