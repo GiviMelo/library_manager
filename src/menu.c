@@ -142,7 +142,7 @@ static int askBookId(List* list){
 	if(scanf(" %d", &choosingOption) == 1){
 		char buffer[50];
 
-		List res;
+		List res = {NULL, NULL};
 
 		switch(choosingOption){
 			case 1:
@@ -150,17 +150,6 @@ static int askBookId(List* list){
 				scanf(" %49[^\n]", buffer);
 
 				res = findByName(list, buffer);
-
-				showBooksWithId(&res);
-
-
-				printf("Inform the id of the book you want to select: ");
-				scanf(" %d", &id);
-
-				if(findById(&res, id) == NULL){
-					printf("Id not found\n");
-					id = 0;
-				}
 
 				break;
 
@@ -170,21 +159,27 @@ static int askBookId(List* list){
 
 				res = findByAuthor(list, buffer);
 
-				showBooksWithId(&res);
-
-				
-				printf("Inform the id of the book you want to select: ");
-				scanf(" %d", &id);
-
-				if(findById(&res, id) == NULL){
-					printf("Id not found\n");
-					id = 0;
-				}
-
 				break;
 
 			default:
 				printf("Invalid option\n");
+				return 0;
+		}
+
+		if(res.first->next == NULL){
+			printf("No book found\n");
+			freeList(&res);
+			return 0;
+		}
+
+		showBooksWithId(&res);
+				
+		printf("Inform the id of the book you want to select: ");
+		scanf(" %d", &id);
+
+		if(findById(&res, id) == NULL){
+			printf("Id not found\n");
+			id = 0;
 		}
 
 		freeList(&res);
@@ -257,8 +252,6 @@ static void addBook(List* list){
 
 
 static void deleteBook(List* list){
-	showBooksWithId(list);
-
 	
 	int id = askBookId(list);
 	if(id == 0) return;
