@@ -39,14 +39,18 @@ All data lives in linked lists built by hand, instead of fixed-size arrays.
 - `loadBooks`: reads that file back into the list and skips lines that aren't valid books
 - `getNewId`: returns the next book id, keeping the last one used in `data/ids/lastBookId.txt`
 
-**In progress: interactive menu (`menu.c`)**
-- Menu loop that shows the library as a table, and exits with `0`
-- The books are loaded when the program starts and saved when you leave the menu
+**Done (interactive menu, `menu.c`)**
+- Show the library as a table
+- Add a book (the id is assigned automatically)
+- Delete a book, with a confirmation step
+- Edit a book's name, author or year
+- To delete or edit, you search by name or author and pick the id from the matches
+- The books are loaded when the program starts and saved when you exit with `0`
 
 **TODO**
-- Menu options to add, delete and edit a book (listed in the menu, not implemented yet)
-- Menu options to search by id, name and author
-- Better input handling: typing something that isn't a number currently closes the menu
+- A menu option to just search, without deleting or editing
+- Partial and case-insensitive search (names and authors must currently match exactly)
+- Better input handling: typing letters where a number is expected can close the menu
 - Known gap: `insertLast` and `initList` don't check whether `malloc` failed
 - Phase 3: members as a second list, loans (borrow/return), sorting
 
