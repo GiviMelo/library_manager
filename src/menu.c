@@ -36,6 +36,7 @@ static void showMenu(void){
 
 // ==================================================================================================================
 
+// printing functions
 
 // prints the border of the display table (books)
 static void printBorder(void){
@@ -73,6 +74,7 @@ static void printBookIdRow(Book b){
 
 // ==================================================================================================================
 
+// display functions
 
 static void showBooksWithId(List* list){
 	if(list->first == NULL || list->first->next == NULL){
@@ -93,8 +95,6 @@ static void showBooksWithId(List* list){
 	printIdBorder();
 }
 
-
-// ==========================================================
 
 
 static void showBooks(List* list){
@@ -176,6 +176,19 @@ static void addBook(List* list){
 }
 
 
+
+static bool deleteBook(List* list){
+	showBooksWithId(list);
+
+	
+	int id = -1;
+	printf("Type the id of the book to delete: \n");
+	scanf(" %d", &id);
+
+	return removeById(list, id);
+}
+
+
 // ==================================================================================================================
 
 // starts the main menu
@@ -204,7 +217,7 @@ void startMenu(List* list){
 					break;
 		
 				case 3:
-					showBooksWithId(list);
+					deleteBook(list);	
 					break;
 		
 				case 4:
