@@ -56,4 +56,8 @@ bool removeById(List* list, int id);
 // edit a book and uptade the respective node with the new info
 bool editBook(List*, int, Book);
 
+
+// sorts a book list by year using mergesort
+void sortByYear(List*);
+
 #endif
