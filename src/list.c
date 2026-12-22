@@ -189,11 +189,6 @@ static Node* split(Node* node){
 
 
 
-
-
-
-
-
 static int compareYear(Node* a, Node* b){
 	if(a->book.year < b->book.year) return -1;
 	else if(a->book.year == b->book.year) return 0;
@@ -208,11 +203,6 @@ static int compareName(Node* a, Node* b){
 static int compareAuthor(Node* a, Node* b){
 	return strcasecmp(a->book.author, b->book.author);
 }
-
-
-
-
-
 
 
 
@@ -231,11 +221,6 @@ static Node* merge(Node* first, Node* second, int (*compare) (Node*, Node*)){
 
 
 
-
-
-
-
-
 static Node* mergesortList(Node* head, int (*compare) (Node*, Node*)){
 	if(head == NULL || head->next == NULL) return head;
 
@@ -246,9 +231,6 @@ static Node* mergesortList(Node* head, int (*compare) (Node*, Node*)){
 
 	return merge(head, second, compare);
 }
-
-
-
 
 
 
@@ -273,7 +255,6 @@ void sortByAuthor(List* list){
 }
 
 
-// sorts a book list by year using mergesort
 void sortByYear(List* list){
 	list->first->next = mergesortList(list->first->next, compareYear);
 	
