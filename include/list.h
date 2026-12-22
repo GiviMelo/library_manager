@@ -60,4 +60,8 @@ bool editBook(List*, int, Book);
 // sorts a book list by year using mergesort
 void sortByYear(List*);
 
+void sortByName(List*);
+
+void sortByAuthor(List*);
+
 #endif

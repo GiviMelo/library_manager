@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
+#include <strings.h>
 
 
 
@@ -187,100 +188,74 @@ static Node* split(Node* node){
 }
 
 
-// mergesort year aux functions
-static Node* mergeYear(Node* head, Node* second){
-	if(head == NULL) return second;
-	if(second == NULL) return head;
 
-	if(head->book.year <= second->book.year){
-		head->next = mergeYear(head->next, second);
 
-		return head;
-	} else {
-		second->next = mergeYear(head, second->next);
 
-		return second;
-	}
+
+
+
+static int compareYear(Node* a, Node* b){
+	if(a->book.year < b->book.year) return -1;
+	else if(a->book.year == b->book.year) return 0;
+	else return 1;
 }
 
-static Node* mergesortYear(Node* head){
-	
-	// empty list
-	if(head == NULL || head->next == NULL){
-		return head;
-	}
 
-	
-	Node* second = split(head);
+static int compareName(Node* a, Node* b){
+	return strcasecmp(a->book.name, b->book.name);
+}
 
-	head = mergesortYear(head);
-	second = mergesortYear(second);
-
-	return mergeYear(head, second);
+static int compareAuthor(Node* a, Node* b){
+	return strcasecmp(a->book.author, b->book.author);
 }
 
 
 
-// mergesort name aux functions
-static Node* mergeName(Node* first, Node* second){
+
+
+
+
+
+static Node* merge(Node* first, Node* second, int (*compare) (Node*, Node*)){
 	if(first == NULL) return second;
 	if(second == NULL) return first;
 
-	if(strcmp(first->book.name, second->book.name) <= 0){
-		first->next = mergeName(first->next, second);
-
+	if(compare(first, second) <= 0){
+		first->next = merge(first->next, second, compare);
 		return first;
 	} else {
-		second->next = mergeName(first, second->next);
-
+		second->next = merge(first, second->next, compare);
 		return second;
 	}
 }
 
-static Node* mergesortName(Node* head){
+
+
+
+
+
+
+
+static Node* mergesortList(Node* head, int (*compare) (Node*, Node*)){
 	if(head == NULL || head->next == NULL) return head;
 
 	Node* second = split(head);
 
-	head = mergesortName(head);
-	second = mergesortName(second);
+	head = mergesortList(head, compare);
+	second = mergesortList(second, compare);
 
-	return mergeName(head, second);
+	return merge(head, second, compare);
 }
 
-// mergesort author aux functions
-static Node* mergeAuthor(Node* first, Node* second){
-	if(first == NULL) return second;
-	if(second == NULL) return first;
 
-	if(strcmp(first->book.author, second->book.author) <= 0){
-		first->next = mergeAuthor(first->next, second);
 
-		return first;
-	} else {
-		second->next = mergeAuthor(first, second->next);
-
-		return second;
-	}
-}
-
-static Node* mergesortAuthor(Node* head){
-	if(head == NULL || head->next == NULL) return head;
-
-	Node* second = split(head);
-
-	head = mergesortAuthor(head);
-	second = mergesortAuthor(second);
-
-	return mergeAuthor(head, second);
-}
 
 
 
 // sorting calling functions
 
 void sortByName(List* list){
-	list->first->next = mergesortName(list->first->next);
+	list->first->next = mergesortList(list->first->next, compareName);
 
 	Node* tmp = list->first;
 	while(tmp->next != NULL) tmp = tmp->next;
@@ -289,7 +264,7 @@ void sortByName(List* list){
 }
 
 void sortByAuthor(List* list){
-	list->first->next = mergesortAuthor(list->first->next);
+	list->first->next = mergesortList(list->first->next, compareAuthor);
 
 	Node* tmp = list->first;
 	while(tmp->next != NULL) tmp = tmp->next;
@@ -300,7 +275,7 @@ void sortByAuthor(List* list){
 
 // sorts a book list by year using mergesort
 void sortByYear(List* list){
-	list->first->next = mergesortYear(list->first->next);
+	list->first->next = mergesortList(list->first->next, compareYear);
 	
 	Node* tmp = list->first;
 	while(tmp->next != NULL){
