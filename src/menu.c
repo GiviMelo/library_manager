@@ -8,10 +8,47 @@
 #include <string.h>
 
 
+
+static bool readLine(char* buffer, int size){
+	if(fgets(buffer, size, stdin) == NULL){
+		printf("Error reading the input\n");
+		return false;
+	}
+
+	if(strchr(buffer, '\n') == NULL){
+		// discards the rest of the line
+		int c;
+		while((c = getchar()) != '\n' && c != EOF);
+	} else {
+		// removes '\n'
+		buffer[strcspn(buffer, "\n")] = '\0';
+	}
+
+	return true;
+
+}
+
+static bool readInt(int* res){
+	char buffer[50];
+	if(readLine(buffer, 50) == false) return false;
+
+	char* rest;
+	int number = strtol(buffer, &rest, 10);
+
+	// check whether it is a valid input (only numbers)
+	if(rest == buffer || *rest != '\0') return false;
+
+	*res = number;
+	
+	return true;
+}
+
+
 // pauses and wait for the user to press enter before continue
 static void pause(void){
 	printf("\nPress enter to continue...\n");
-	getchar(); getchar();
+	char buffer[2];
+	readLine(buffer, sizeof(buffer));
 }
 
 
@@ -139,7 +176,7 @@ static int askBookId(List* list){
 
 	int id = 0;
 
-	if(scanf(" %d", &choosingOption) == 1){
+	if(readInt(&choosingOption) == true){
 		char buffer[50];
 
 		List res = {NULL, NULL};
@@ -147,7 +184,10 @@ static int askBookId(List* list){
 		switch(choosingOption){
 			case 1:
 				printf("Inform the name of the book: ");
-				scanf(" %49[^\n]", buffer);
+				if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
+					printf("Invalid name\n");
+					return 0;
+				}
 
 				res = findByName(list, buffer);
 
@@ -155,7 +195,10 @@ static int askBookId(List* list){
 
 			case 2:
 				printf("Inform the author of the book: ");
-				scanf(" %49[^\n]", buffer);
+				if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
+					printf("Invalid author\n");
+					return 0;
+				}
 
 				res = findByAuthor(list, buffer);
 
@@ -175,7 +218,11 @@ static int askBookId(List* list){
 		showBooksWithId(&res);
 				
 		printf("Inform the id of the book you want to select: ");
-		scanf(" %d", &id);
+		if(readInt(&id) == false){
+			printf("Invalid id\n");
+			freeList(&res);
+			return id;
+		}
 
 		if(findById(&res, id) == NULL){
 			printf("Id not found\n");
@@ -205,7 +252,10 @@ static void addBook(List* list){
 
 	// gets the name of the book
 	printf("Name of the book: ");
-	scanf(" %49[^\n]", buffer);
+	if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
+		printf("Invalid name\n");
+		return;
+	}
 
 	for(int i=0; i < (int) strlen(buffer); i++){
 		if(buffer[i] == ';'){
@@ -219,7 +269,10 @@ static void addBook(List* list){
 
 	// gets the author of the book
 	printf("Author of the book: ");
-	scanf(" %49[^\n]", buffer);
+	if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
+		printf("Invalid author\n");
+		return;
+	}
 
 	for(int i=0; i < (int) strlen(buffer); i++){
 		if(buffer[i] == ';'){
@@ -233,7 +286,10 @@ static void addBook(List* list){
 
 	// gets the year of the book
 	printf("Year of the book: ");
-	scanf(" %d", &b.year);
+	if(readInt(&b.year) == false){
+		printf("Thats not a valid year\n");
+		return;
+	}
 
 
 	// gets the id of the book
@@ -258,17 +314,20 @@ static void deleteBook(List* list){
 
 	Node* tmp = findById(list, id);
 
-	char answer;
+	char answer[5];
 	printf("Delete '%s', %s  (%d)? [y/n]: ", tmp->book.name, tmp->book.author, tmp->book.year);
-	scanf(" %c", &answer);
+	if(readLine(answer, sizeof(answer)) == false || answer[0] == '\0'){
+		printf("Invalid answer\n");
+		return;
+	}
 
-	if(answer == 'y' || answer == 'Y'){
+	if(answer[0] == 'y' || answer[0] == 'Y'){
 		if(removeById(list, id) == true){
 			printf("Book removed with success\n");
 		} else {
 			printf("No book with that id\n");
 		}
-	} else if(answer == 'n' || answer == 'N'){
+	} else if(answer[0] == 'n' || answer[0] == 'N'){
 		printf("Deleting canceled\n");
 	} else {
 		printf("Not a valid answer. Deleting canceled for safety.\n");
@@ -286,7 +345,7 @@ static void editBookMenu(List* list){
 
 	int opt = 0;
 	printf("What to change in the book?\n 1 - name\n 2 - author\n 3 - year\n Your answer: ");
-	if(scanf(" %d", &opt) != 1) {
+	if(readInt(&opt) == false) {
 		printf("Error reading the answer\n");
 		return;
 	}
@@ -296,7 +355,10 @@ static void editBookMenu(List* list){
 	switch(opt){
 		case 1:
 			printf("Inform the new name: ");
-			scanf(" %49[^\n]", buffer);
+			if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
+				printf("Invalid name\n");
+				return;
+			}
 
 			if(strchr(buffer, ';') != NULL){
 				printf("';' is not supported\n");
@@ -309,7 +371,11 @@ static void editBookMenu(List* list){
 
 		case 2:
 			printf("Inform the new author: ");
-			scanf(" %49[^\n]", buffer);
+			if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
+				printf("Invalid author\n");
+				return;
+			}
+
 
 			if(strchr(buffer, ';') != NULL){
 				printf("';' is not supported\n");
@@ -323,7 +389,7 @@ static void editBookMenu(List* list){
 		case 3: {
 			int year;
 			printf("Inform the new year: ");
-			if(scanf(" %d", &year) != 1){
+			if(readInt(&year) == false){
 				printf("Invalid year\n");
 				return;
 			}
@@ -366,7 +432,7 @@ void startMenu(List* list){
 	int opt = -1;
 	do{
 		showMenu();
-		if(scanf("%d", &opt) == 1){
+		if(readInt(&opt) == true){
 			switch(opt){
 				case 0:
 					printf("Thank you for using!\n");
@@ -402,8 +468,7 @@ void startMenu(List* list){
 					break;
 			}
 		} else {
-			printf("Invalid option\n");
-			opt = 0;
+			printf("Invalid option, choose another one\n");
 		}
 	} while(opt != 0);
 }
