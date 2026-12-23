@@ -49,6 +49,10 @@ List findByName(List* list, char* name);
 List findByAuthor(List* list, char* author);
 
 
+// searches a book by a text entry and returns a list containing every matching result either in the name of the author (if found) or an empty list
+List findByText(List*, char*);
+
+
 // deletes a book from the list (indexed by id)
 bool removeById(List* list, int id);
 

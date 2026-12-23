@@ -116,6 +116,26 @@ List findByAuthor(List* list, char* author){
 
 
 
+List findByText(List* list, char* text){
+	List res;
+	initList(&res);
+
+	if(list == NULL || list->first == NULL) return res;
+
+	Node* tmp = list->first->next;
+	while(tmp != NULL){
+		if(strcasestr(tmp->book.name, text) != NULL || strcasestr(tmp->book.author, text) != NULL){
+			insertLast(&res, tmp->book);
+		}
+
+		tmp = tmp->next;
+	}
+
+	return res;
+}
+
+
+
 
 // deletes a book from the list (by id)
 bool removeById(List* list, int id){
