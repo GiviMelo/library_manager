@@ -468,7 +468,9 @@ void startMenu(List* list){
 					break;
 			}
 		} else {
+			if(feof(stdin) == 1) break;		
 			printf("Invalid option, choose another one\n");
+			
 		}
 	} while(opt != 0);
 }
