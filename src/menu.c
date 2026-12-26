@@ -171,66 +171,47 @@ static void showBooks(List* list){
 // aux functions
 
 static int askBookId(List* list){
-	int choosingOption;
-	printf("Select by\n 1 - Name\n 2 - Author\n Your answer: ");
+	char buffer[50];
 
-	int id = 0;
+	printf("Search (name or author): ");
 
-	if(readInt(&choosingOption) == true){
-		char buffer[50];
-
-		List res = {NULL, NULL};
-
-		switch(choosingOption){
-			case 1:
-				printf("Inform the name of the book: ");
-				if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
-					printf("Invalid name\n");
-					return 0;
-				}
-
-				res = findByName(list, buffer);
-
-				break;
-
-			case 2:
-				printf("Inform the author of the book: ");
-				if(readLine(buffer, sizeof(buffer)) == false || buffer[0] == '\0'){
-					printf("Invalid author\n");
-					return 0;
-				}
-
-				res = findByAuthor(list, buffer);
-
-				break;
-
-			default:
-				printf("Invalid option\n");
-				return 0;
-		}
-
-		if(res.first->next == NULL){
-			printf("No book found\n");
-			freeList(&res);
-			return 0;
-		}
-
-		showBooksWithId(&res);
-				
-		printf("Inform the id of the book you want to select: ");
-		if(readInt(&id) == false){
-			printf("Invalid id\n");
-			freeList(&res);
-			return id;
-		}
-
-		if(findById(&res, id) == NULL){
-			printf("Id not found\n");
-			id = 0;
-		}
-
-		freeList(&res);
+	
+	// reads the entry
+	if(readLine(buffer, sizeof(buffer)) == false){
+		printf("Invalid entry\n");
+		return 0;
 	}
+
+
+
+	List res = findByText(list, buffer);
+
+
+	if(res.first->next == NULL){
+		printf("No book found\n");
+		freeList(&res);
+		return 0;
+	}
+
+
+	showBooksWithId(&res);
+
+	int id;
+	printf("Select the book by its id: ");
+
+	if(readInt(&id) == false){
+		printf("Invalid id\n");
+		freeList(&res);
+		return 0;
+	}
+
+
+	if(findById(&res, id) == NULL){
+		printf("No book with this id\n");
+		return 0;
+	}
+	
+	freeList(&res);
 
 	return id;
 }
