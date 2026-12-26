@@ -72,8 +72,7 @@ static void showMenu(void){
 	printf("\nOPTIONS MENU\n\n");
 	printf("1 - Show the library\n");
 	printf("2 - Add a book\n");
-	printf("3 - Delete a book\n");
-	printf("4 - Edit a book\n");
+	printf("3 - Find a book\n");
 	printf("\n0 - Exit\n");
 	printf("\nChoose an option: ");
 }
@@ -161,8 +160,16 @@ static void showBooks(List* list){
 	}
 
 	printBorder();
+}
 
+static void showBook(Book b){
+	printBorder();
+	printBooksHeader();
+	printBorder();
 
+	printBookRow(b);
+
+	printBorder();
 }
 
 
@@ -208,6 +215,7 @@ static int askBookId(List* list){
 
 	if(findById(&res, id) == NULL){
 		printf("No book with this id\n");
+		freeList(&res);
 		return 0;
 	}
 	
@@ -288,11 +296,7 @@ static void addBook(List* list){
 
 
 
-static void deleteBook(List* list){
-	
-	int id = askBookId(list);
-	if(id == 0) return;
-
+static void deleteBook(List* list, int id){
 	Node* tmp = findById(list, id);
 
 	char answer[5];
@@ -316,11 +320,7 @@ static void deleteBook(List* list){
 }
 
 
-static void editBookMenu(List* list){
-	int id = askBookId(list);
-
-	if(id == 0) return;
-
+static void editBookMenu(List* list, int id){
 
 	Book updated = findById(list, id)->book;
 
@@ -399,6 +399,47 @@ static void editBookMenu(List* list){
 }
 
 
+
+static void findBookMenu(List* list){
+	int id;
+	id = askBookId(list);
+
+	if(id == 0) return;
+
+	showBook(findById(list, id)->book);
+
+
+	printf("1 - Edit\t 2 - Delete\t 0 - Back: ");
+	int opt;
+	if(readInt(&opt) == false){
+		printf("Invalid option\n");
+		return;
+	}
+
+	switch(opt){
+		case 0:
+			return;
+			break;
+
+		case 1:
+			editBookMenu(list, id);
+			break;
+
+		case 2:
+			deleteBook(list, id);
+			break;
+
+		default:
+			printf("Invalid option\n");
+			return;
+			break;
+	}
+
+
+}
+
+
+
 // ==================================================================================================================
 
 // starts the main menu
@@ -434,16 +475,10 @@ void startMenu(List* list){
 		
 				case 3:
 					system("clear");
-					deleteBook(list);
+					findBookMenu(list);
 					pause();
 					break;
-		
-				case 4:
-					system("clear");
-					editBookMenu(list);
-					pause();
-					break;
-	
+
 				default:
 					printf("Invalid option\n");
 					break;

@@ -41,14 +41,6 @@ void freeList(List* list);
 Node* findById(List* list, int id);
 
 
-// searches a book by its name AND returns a new list containing every matching result (if found) or an empty list
-List findByName(List* list, char* name);
-
-
-// searches a book by its author AND returns a new list containing every matching result (if found) or and empty list
-List findByAuthor(List* list, char* author);
-
-
 // searches a book by a text entry and returns a list containing every matching result either in the name of the author (if found) or an empty list
 List findByText(List*, char*);
 
