@@ -434,8 +434,48 @@ static void findBookMenu(List* list){
 			return;
 			break;
 	}
+}
 
 
+
+static void showLibraryMenu(List* list){
+	int opt;
+
+	do{
+		opt = -1;
+		
+		system("clear");
+
+		showBooks(list);
+
+		printf("Sort by: 1 - Name\t 2 - Author\t 3 - Year\t 0 - Back: ");
+		if(readInt(&opt) == false){
+			return;
+		}
+
+		if(feof(stdin) == 1) break;
+
+		switch(opt){
+			case 0:
+				return;
+
+			case 1:
+				sortByName(list);
+				break;
+
+			case 2:
+				sortByAuthor(list);
+				break;
+
+			case 3:
+				sortByYear(list);
+				break;
+
+			default:
+				printf("Invalid option\n");
+				pause();
+		}
+	}while(opt != 0);
 }
 
 
@@ -462,9 +502,7 @@ void startMenu(List* list){
 					break;
 		
 				case 1:
-					system("clear");
-					showBooks(list);
-					pause();
+					showLibraryMenu(list);
 					break;
 		
 				case 2:
